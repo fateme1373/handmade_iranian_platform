@@ -54,7 +54,9 @@ export function ProductCard({
   onAddToCart,
   onQuickInspect,
 }: ProductCardProps) {
-  const { reviews } = useMarketplace();
+  const { reviews, cart, updateCartQuantity } = useMarketplace();
+  const cartItem = cart.find((c) => c.productId === product.id);
+  const cartQty = cartItem?.quantity ?? 0;
   const productReviews = reviews.filter((r) => r.targetId === product.id);
   const actualReviewCount = productReviews.length;
   const actualRating =
@@ -179,19 +181,42 @@ export function ProductCard({
               )}
             </div>
 
-            <button
-              type="button"
-              disabled={isOutOfStock}
-              onClick={() => onAddToCart(product)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                isOutOfStock
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-[#1B4965] hover:bg-[#0E7490] text-white shadow-xs"
-              }`}
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>{isOutOfStock ? "ناموجود" : "افزودن"}</span>
-            </button>
+            {cartQty > 0 ? (
+              <div className="flex items-center border border-[#1B4965]/30 rounded-xl bg-[#FAF6F0]">
+                <button
+                  type="button"
+                  onClick={() => updateCartQuantity(product.id, cartQty - 1)}
+                  className="w-8 h-8 font-bold text-[#1B4965] hover:bg-[#1B4965]/10 rounded-r-xl cursor-pointer"
+                >
+                  -
+                </button>
+                <span className="w-7 text-center text-xs font-extrabold text-[#1B4965]">
+                  {new Intl.NumberFormat("fa-IR").format(cartQty)}
+                </span>
+                <button
+                  type="button"
+                  disabled={cartQty >= product.stock}
+                  onClick={() => updateCartQuantity(product.id, cartQty + 1)}
+                  className="w-8 h-8 font-bold text-[#1B4965] hover:bg-[#1B4965]/10 rounded-l-xl disabled:opacity-40 cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={isOutOfStock}
+                onClick={() => onAddToCart(product)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                  isOutOfStock
+                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                    : "bg-[#1B4965] hover:bg-[#0E7490] text-white shadow-xs"
+                }`}
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>{isOutOfStock ? "ناموجود" : "افزودن"}</span>
+              </button>
+            )}
           </div>
 
           {isLowStock && (
