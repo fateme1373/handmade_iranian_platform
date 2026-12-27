@@ -308,16 +308,16 @@ export default function ServiceDetailPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#E8DFD1]">
+              <div className="space-y-2.5 pt-2 border-t border-[#E8DFD1]">
                 <input
                   type="text"
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
                   placeholder="نام و نام خانوادگی"
                   required
-                  className="h-10 px-3 rounded-xl border border-[#E8DFD1] text-xs"
+                  className="w-full h-10 px-3 rounded-xl border border-[#E8DFD1] text-xs"
                 />
-                <div className="flex gap-1.5">
+                <div className="flex gap-2 w-full">
                   <input
                     type="tel"
                     dir="ltr"
@@ -328,9 +328,9 @@ export default function ServiceDetailPage() {
                     }}
                     placeholder="09123456789"
                     required
-                    className="flex-1 h-10 px-3 rounded-xl border border-[#E8DFD1] text-xs text-left"
+                    className="flex-1 min-w-0 h-10 px-3 rounded-xl border border-[#E8DFD1] text-xs text-left"
                   />
-                  {!otpSent && (
+                  {!user && !otpSent && (
                     <button
                       type="button"
                       onClick={() => {
@@ -341,7 +341,7 @@ export default function ServiceDetailPage() {
                         setError(null);
                         setOtpSent(true);
                       }}
-                      className="px-2.5 h-10 rounded-xl bg-[#0E7490] text-white text-[11px] font-bold shrink-0 cursor-pointer"
+                      className="px-3 h-10 rounded-xl bg-[#0E7490] text-white text-xs font-bold shrink-0 cursor-pointer"
                     >
                       ارسال کد
                     </button>
