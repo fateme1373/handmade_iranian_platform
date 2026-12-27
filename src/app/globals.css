@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf6f0;
+  --bg-sand: #f3ece1;
+  --surface-card: #ffffff;
+  --border-warm: #e8dfd1;
+  --brand-lapis: #1b4965;
+  --brand-turquoise: #0e7490;
+  --brand-terracotta: #c85a32;
+  --brand-gold: #d4a373;
+  --text-ink: #1f2933;
+  --text-muted: #5c6b73;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  font-family: var(--font-vazirmatn), Tahoma, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle Iranian geometric tile pattern for decorative headers */
+.persian-tile-pattern {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(27, 73, 101, 0.08) 1.5px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 13px 13px,
+      rgba(200, 90, 50, 0.07) 1.5px,
+      transparent 0
+    );
+  background-size: 24px 24px;
+}
+
+/* Thin traditional geometric divider strip */
+.persian-border-strip {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1b4965 0px,
+    #1b4965 18px,
+    #d4a373 18px,
+    #d4a373 24px,
+    #0e7490 24px,
+    #0e7490 42px,
+    #c85a32 42px,
+    #c85a32 48px
+  );
+}
