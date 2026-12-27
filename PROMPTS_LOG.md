@@ -454,3 +454,10 @@ http://localhost:3005/services/srv-1
 https://github.com/fateme1373/handmade_iranian_platform.git
 انجام دادی پوش کن رو گیت هاب
 ```
+
+---
+
+## پرامپت ۳۸
+```text
+یه readme هم اضافه کن
+```
